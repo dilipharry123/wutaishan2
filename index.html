@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>五台山国家5A级景区游客导览</title>
+  <style>
+    :root {
+      --bg: #eef4f1;
+      --phone: #101413;
+      --screen: #f7f4ec;
+      --card: #ffffff;
+      --ink: #17211f;
+      --muted: #6a7772;
+      --green: #236a58;
+      --green-soft: #e4f0eb;
+      --gold: #c68a3a;
+      --blue: #3f7195;
+      --line: rgba(23, 33, 31, 0.12);
+      --shadow: 0 18px 46px rgba(22, 37, 33, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 8%, rgba(35, 106, 88, 0.18), transparent 30%),
+        linear-gradient(135deg, #e8f0ee, #f7f0e5 46%, #e4edf1);
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      letter-spacing: 0;
+    }
+
+    button {
+      border: 0;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    .stage {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 34px;
+    }
+
+    .phone {
+      width: min(430px, 100%);
+      height: min(900px, calc(100vh - 68px));
+      min-height: 720px;
+      padding: 14px;
+      border-radius: 42px;
+      background: var(--phone);
+      box-shadow: 0 28px 80px rgba(12, 18, 17, 0.35);
+      position: relative;
+    }
+
+    .phone::before {
+      content: "";
+      position: absolute;
+      top: 13px;
+      left: 50%;
+      width: 118px;
+      height: 30px;
+      transform: translateX(-50%);
+      border-radius: 0 0 18px 18px;
+      background: #050807;
+      z-index: 5;
+    }
+
+    .app {
+      height: 100%;
+      overflow: hidden;
+      border-radius: 30px;
+      background: var(--screen);
+      position: relative;
+    }
+
+    .app-scroll {
+      height: 100%;
+      overflow-y: auto;
+      padding-bottom: 86px;
+      scrollbar-width: none;
+    }
+
+    .app-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .status-bar {
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      color: #ffffff;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      font-size: 13px;
+      font-weight: 800;
+      pointer-events: none;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .signal {
+      display: flex;
+      align-items: end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .signal span {
+      width: 3px;
+      border-radius: 2px;
+      background: currentColor;
+    }
+
+    .signal span:nth-child(1) { height: 4px; }
+    .signal span:nth-child(2) { height: 7px; }
+    .signal span:nth-child(3) { height: 10px; }
+
+    .wifi {
+      width: 16px;
+      height: 12px;
+      border: 2px solid currentColor;
+      border-bottom: 0;
+      border-left-color: transparent;
+      border-right-color: transparent;
+      border-radius: 14px 14px 0 0;
+      position: relative;
+    }
+
+    .wifi::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -2px;
+      width: 4px;
+      height: 4px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .battery {
+      width: 22px;
+      height: 11px;
+      border: 1.8px solid currentColor;
+      border-radius: 3px;
+      position: relative;
+    }
+
+    .battery::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 2px;
+      width: 13px;
+      height: 5px;
+      border-radius: 1px;
+      background: currentColor;
+    }
+
+    .battery::after {
+      content: "";
+      position: absolute;
+      right: -4px;
+      top: 3px;
+      width: 2px;
+      height: 5px;
+      border-radius: 0 2px 2px 0;
+      background: currentColor;
+    }
+
+    .hero {
+      min-height: 365px;
+      padding: 54px 18px 18px;
+      color: #ffffff;
+      background:
+        linear-gradient(180deg, rgba(13, 24, 22, 0.12), rgba(13, 24, 22, 0.72)),
+        url("assets/generated/hero-wutaishan-real.png") center/cover;
+      position: relative;
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .location-pill {
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      backdrop-filter: blur(12px);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .round-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .round-btn {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      backdrop-filter: blur(12px);
+      font-weight: 900;
+    }
+
+    .hero-title {
+      margin-top: 110px;
+    }
+
+    .level {
+      width: fit-content;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(198, 138, 58, 0.92);
+      color: #fff8e8;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    h1 {
+      margin: 12px 0 8px;
+      font-size: 42px;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 300px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .info-float {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 18px;
+      padding: 10px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 12px 28px rgba(17, 24, 22, 0.22);
+      color: var(--ink);
+    }
+
+    .info-cell {
+      min-height: 58px;
+      display: grid;
+      place-items: center;
+      align-content: center;
+      border-radius: 14px;
+      background: #f5f2ea;
+      text-align: center;
+    }
+
+    .info-cell strong {
+      font-size: 15px;
+      color: var(--green);
+    }
+
+    .info-cell span {
+      margin-top: 3px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .content {
+      padding: 18px;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: -4px;
+    }
+
+    .quick {
+      min-height: 76px;
+      padding: 10px 6px;
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: 0 8px 22px rgba(31, 48, 43, 0.08);
+      text-align: center;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .quick:active,
+    .service-card.active {
+      transform: scale(0.98);
+      background: var(--green-soft);
+    }
+
+    .icon-art {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 8px;
+      border-radius: 12px;
+      background: var(--green-soft);
+      color: var(--green);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .icon-art::before,
+    .icon-art::after {
+      content: "";
+      position: absolute;
+      display: block;
+    }
+
+    .icon-route::before {
+      width: 18px;
+      height: 18px;
+      border: 2px solid currentColor;
+      border-left-color: transparent;
+      border-bottom-color: transparent;
+      border-radius: 50%;
+      transform: rotate(38deg);
+    }
+
+    .icon-route::after {
+      width: 5px;
+      height: 5px;
+      right: 8px;
+      bottom: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: -13px -11px 0 currentColor;
+    }
+
+    .icon-spot::before {
+      width: 15px;
+      height: 19px;
+      top: 6px;
+      border-radius: 12px 12px 12px 3px;
+      background: currentColor;
+      transform: rotate(-45deg);
+    }
+
+    .icon-spot::after {
+      width: 6px;
+      height: 6px;
+      top: 10px;
+      left: 13px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 14px 0 8px rgba(35, 106, 88, 0.11);
+    }
+
+    .icon-traffic::before {
+      width: 19px;
+      height: 12px;
+      top: 9px;
+      border-radius: 4px;
+      background: currentColor;
+      box-shadow: 0 6px 0 -3px currentColor;
+    }
+
+    .icon-traffic::after {
+      width: 5px;
+      height: 5px;
+      left: 8px;
+      bottom: 7px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 12px 0 0 #ffffff, 2px -10px 0 -1px rgba(255, 255, 255, 0.75), 10px -10px 0 -1px rgba(255, 255, 255, 0.75);
+    }
+
+    .icon-service::before {
+      width: 18px;
+      height: 18px;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 4px rgba(35, 106, 88, 0.12);
+    }
+
+    .icon-service::after {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 -10px 0 currentColor, 0 10px 0 currentColor, -10px 0 0 currentColor, 10px 0 0 currentColor;
+    }
+
+    .icon-home::before {
+      width: 18px;
+      height: 15px;
+      bottom: 7px;
+      border-radius: 3px;
+      background: currentColor;
+    }
+
+    .icon-home::after {
+      width: 17px;
+      height: 17px;
+      top: 6px;
+      border-radius: 3px;
+      border-left: 4px solid currentColor;
+      border-top: 4px solid currentColor;
+      transform: rotate(45deg);
+      background: transparent;
+    }
+
+    .quick span {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .section {
+      margin-top: 22px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 0;
+    }
+
+    .section-head span {
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .notice {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #fff7df;
+      color: #745127;
+      font-size: 13px;
+      line-height: 1.55;
+      border: 1px solid rgba(198, 138, 58, 0.22);
+    }
+
+    .route-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .route-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .route-tab {
+      min-width: fit-content;
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .route-tab.active {
+      color: #ffffff;
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .route-card {
+      margin-top: 12px;
+      overflow: hidden;
+      border-radius: 22px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .route-image {
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .route-body {
+      padding: 14px;
+    }
+
+    .route-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .route-body h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+    }
+
+    .route-body p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .steps {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 9px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .step b {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #f0eadf;
+      color: var(--gold);
+      font-size: 12px;
+    }
+
+    .spot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .spot-card {
+      overflow: hidden;
+      border-radius: 20px;
+      background: var(--card);
+      box-shadow: 0 10px 26px rgba(30, 43, 39, 0.1);
+    }
+
+    .spot-card img {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .spot-card div {
+      padding: 11px;
+    }
+
+    .spot-card h3 {
+      margin: 0 0 5px;
+      font-size: 15px;
+    }
+
+    .spot-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .traffic-card {
+      overflow: hidden;
+      border-radius: 22px;
+      background: var(--card);
+      box-shadow: 0 10px 26px rgba(30, 43, 39, 0.1);
+    }
+
+    .traffic-card img {
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .traffic-content {
+      padding: 14px;
+    }
+
+    .traffic-content h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .traffic-content p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .service-card {
+      min-height: 82px;
+      padding: 13px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid transparent;
+      text-align: left;
+      box-shadow: 0 8px 22px rgba(31, 48, 43, 0.08);
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .service-card.active {
+      border-color: rgba(35, 106, 88, 0.24);
+    }
+
+    .service-card strong {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 15px;
+    }
+
+    .service-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .tips-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .tip {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 12px;
+      border-radius: 17px;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+
+    .tip-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      color: var(--green);
+      background: var(--green-soft);
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .tip strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    .tip span {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .bottom-nav {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 8px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 14px 34px rgba(18, 31, 27, 0.18);
+      backdrop-filter: blur(18px);
+      z-index: 3;
+    }
+
+    .nav-item {
+      min-height: 50px;
+      border-radius: 17px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .nav-icon {
+      width: 25px;
+      height: 25px;
+      margin: 0 auto 3px;
+      border-radius: 10px;
+      color: currentColor;
+      background: transparent;
+      transform: scale(0.78);
+    }
+
+    .nav-item.active {
+      color: var(--green);
+      background: var(--green-soft);
+    }
+
+    @media (max-width: 560px) {
+      body {
+        background: var(--screen);
+      }
+
+      .stage {
+        display: block;
+        min-height: 100vh;
+        padding: 0;
+      }
+
+      .phone {
+        width: 100%;
+        height: 100vh;
+        min-height: 100vh;
+        padding: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .phone::before {
+        display: none;
+      }
+
+      .app {
+        border-radius: 0;
+      }
+
+      .hero {
+        min-height: 355px;
+      }
+
+      .bottom-nav {
+        left: 10px;
+        right: 10px;
+        bottom: max(10px, env(safe-area-inset-bottom));
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div class="phone" aria-label="五台山景区手机导览预览">
+      <div class="app">
+        <div class="status-bar" aria-hidden="true">
+          <span>10:28</span>
+          <div class="status-icons">
+            <div class="signal"><span></span><span></span><span></span></div>
+            <div class="wifi"></div>
+            <div class="battery"></div>
+          </div>
+        </div>
+
+        <div class="app-scroll" id="home">
+          <section class="hero">
+            <div class="top-row">
+              <div class="location-pill">山西忻州 · 台怀镇</div>
+              <div class="round-actions">
+                <button class="round-btn" type="button" aria-label="收藏景区">♡</button>
+                <button class="round-btn" type="button" aria-label="分享页面">↗</button>
+              </div>
+            </div>
+
+            <div class="hero-title">
+              <div class="level">国家5A级旅游景区</div>
+              <h1>五台山</h1>
+              <p>寺院、台顶、云海和山路都在这里。按游客动线规划，一屏看懂怎么游。</p>
+            </div>
+
+            <div class="info-float" aria-label="景区速览">
+              <div class="info-cell"><strong>2-3天</strong><span>舒适游玩</span></div>
+              <div class="info-cell"><strong>五方台</strong><span>朝台观景</span></div>
+              <div class="info-cell"><strong>早出发</strong><span>避开高峰</span></div>
+            </div>
+          </section>
+
+          <div class="content">
+            <div class="quick-grid" aria-label="游客快捷入口">
+              <button class="quick" type="button" data-target="routes"><span class="icon-art icon-route" aria-hidden="true"></span><span>路线</span></button>
+              <button class="quick" type="button" data-target="spots"><span class="icon-art icon-spot" aria-hidden="true"></span><span>景点</span></button>
+              <button class="quick" type="button" data-target="traffic"><span class="icon-art icon-traffic" aria-hidden="true"></span><span>交通</span></button>
+              <button class="quick" type="button" data-target="service"><span class="icon-art icon-service" aria-hidden="true"></span><span>服务</span></button>
+            </div>
+
+            <section class="section">
+              <div class="notice">门票、预约、换乘和开放状态可能随季节调整，请以景区官方当日公告为准。</div>
+            </section>
+
+            <section class="section" id="routes">
+              <div class="section-head">
+                <h2>推荐路线</h2>
+                <span>按时间与体力选择</span>
+              </div>
+              <div class="route-tabs" role="tablist" aria-label="路线切换">
+                <button class="route-tab active" type="button" data-route="classic">一日精华</button>
+                <button class="route-tab" type="button" data-route="temple">寺院礼佛</button>
+                <button class="route-tab" type="button" data-route="summit">朝台观景</button>
+              </div>
+              <article class="route-card">
+                <img class="route-image" id="routeImage" src="assets/generated/dailuo-peak.png" alt="黛螺顶山路与远眺景色">
+                <div class="route-body">
+                  <div class="route-meta" id="routeMeta"></div>
+                  <h3 id="routeTitle"></h3>
+                  <p id="routeDesc"></p>
+                  <div class="steps" id="routeSteps"></div>
+                </div>
+              </article>
+            </section>
+
+            <section class="section" id="spots">
+              <div class="section-head">
+                <h2>必游景点</h2>
+                <span>第一次来先看这些</span>
+              </div>
+              <div class="spot-grid">
+                <article class="spot-card">
+                  <img src="assets/generated/tayuan-temple.png" alt="塔院寺白塔与寺院建筑">
+                  <div><h3>塔院寺</h3><p>白塔地标醒目，适合清晨慢游和拍照。</p></div>
+                </article>
+                <article class="spot-card">
+                  <img src="assets/generated/xiantong-temple.png" alt="显通寺古建院落">
+                  <div><h3>显通寺</h3><p>古建层次丰富，寺院巡礼的核心一站。</p></div>
+                </article>
+                <article class="spot-card">
+                  <img src="assets/generated/dailuo-peak.png" alt="黛螺顶登山台阶和远山">
+                  <div><h3>黛螺顶</h3><p>登高看台怀镇，体力友好的观景选择。</p></div>
+                </article>
+                <article class="spot-card">
+                  <img src="assets/generated/summit-clouds.png" alt="五台山台顶云海">
+                  <div><h3>台顶云海</h3><p>天气稳定时出发，山顶风大记得保暖。</p></div>
+                </article>
+              </div>
+            </section>
+
+            <section class="section" id="traffic">
+              <div class="section-head">
+                <h2>交通入园</h2>
+                <span>先到游客中心</span>
+              </div>
+              <article class="traffic-card">
+                <img src="assets/generated/visitor-shuttle.png" alt="五台山游客中心与景区换乘车">
+                <div class="traffic-content">
+                  <h3>游客中心换乘更从容</h3>
+                  <p>节假日建议早到，优先确认当日换乘、停车和入园规则。山路弯多，预留比导航更宽的时间。</p>
+                </div>
+              </article>
+            </section>
+
+            <section class="section" id="service">
+              <div class="section-head">
+                <h2>游客服务</h2>
+                <span id="serviceHint">点选查看状态</span>
+              </div>
+              <div class="service-grid">
+                <button class="service-card" type="button" data-service="已为你标记：优先查询游客中心公告。">
+                  <strong>官方公告</strong>
+                  <span>开放、票务、换乘以当日发布为准。</span>
+                </button>
+                <button class="service-card" type="button" data-service="已为你标记：行李和补给建议放在入园前完成。">
+                  <strong>补给寄存</strong>
+                  <span>登台前备水、外套和轻食。</span>
+                </button>
+                <button class="service-card" type="button" data-service="已为你标记：优先选择舒适防滑鞋。">
+                  <strong>步行提醒</strong>
+                  <span>寺院台阶多，山路天气变化快。</span>
+                </button>
+                <button class="service-card" type="button" data-service="已为你标记：拍照避开寺院礼佛动线。">
+                  <strong>文明游览</strong>
+                  <span>尊重寺院秩序，保持安静。</span>
+                </button>
+              </div>
+            </section>
+
+            <section class="section">
+              <div class="section-head">
+                <h2>出行提醒</h2>
+                <span>游客实用清单</span>
+              </div>
+              <div class="tips-list">
+                <div class="tip"><div class="tip-mark">衣</div><div><strong>早晚温差明显</strong><span>夏季也建议带轻薄外套，台顶风更大。</span></div></div>
+                <div class="tip"><div class="tip-mark">鞋</div><div><strong>穿防滑鞋</strong><span>寺院台阶、石板路和山路都更适合舒适鞋。</span></div></div>
+                <div class="tip"><div class="tip-mark">时</div><div><strong>路线别排太满</strong><span>寺院游览需要慢节奏，朝台更要看天气和体力。</span></div></div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <nav class="bottom-nav" aria-label="底部导航">
+          <button class="nav-item active" type="button" data-target="home"><span class="icon-art nav-icon icon-home" aria-hidden="true"></span>首页</button>
+          <button class="nav-item" type="button" data-target="routes"><span class="icon-art nav-icon icon-route" aria-hidden="true"></span>路线</button>
+          <button class="nav-item" type="button" data-target="spots"><span class="icon-art nav-icon icon-spot" aria-hidden="true"></span>景点</button>
+          <button class="nav-item" type="button" data-target="service"><span class="icon-art nav-icon icon-service" aria-hidden="true"></span>服务</button>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const routes = {
+      classic: {
+        title: "一日精华线",
+        image: "assets/generated/dailuo-peak.png",
+        alt: "黛螺顶山路与远眺景色",
+        meta: ["约6小时", "第一次来", "轻体力"],
+        desc: "从台怀镇核心寺院开始，再登黛螺顶看山谷和寺院群，是最稳妥的首次游览方案。",
+        steps: ["游客中心换乘", "塔院寺看白塔", "显通寺看古建", "黛螺顶登高"]
+      },
+      temple: {
+        title: "寺院礼佛线",
+        image: "assets/generated/xiantong-temple.png",
+        alt: "显通寺古建院落",
+        meta: ["半日到1日", "慢游礼佛", "少走回头路"],
+        desc: "适合想认真看寺院建筑和礼佛动线的游客，节奏放慢，体验会更好。",
+        steps: ["殊像寺", "塔院寺", "显通寺", "菩萨顶"]
+      },
+      summit: {
+        title: "朝台观景线",
+        image: "assets/generated/summit-clouds.png",
+        alt: "五台山台顶云海",
+        meta: ["1-2天", "看天气", "体力进阶"],
+        desc: "台顶风景开阔，天气好时云海很出片。出发前要确认交通、风力和温度。",
+        steps: ["早出发", "东台望海峰", "北台叶斗峰", "中台翠岩峰"]
+      }
+    };
+
+    const routeTabs = document.querySelectorAll(".route-tab");
+    const routeImage = document.querySelector("#routeImage");
+    const routeMeta = document.querySelector("#routeMeta");
+    const routeTitle = document.querySelector("#routeTitle");
+    const routeDesc = document.querySelector("#routeDesc");
+    const routeSteps = document.querySelector("#routeSteps");
+    const appScroll = document.querySelector(".app-scroll");
+    const serviceHint = document.querySelector("#serviceHint");
+
+    function renderRoute(key) {
+      const route = routes[key];
+      routeImage.src = route.image;
+      routeImage.alt = route.alt;
+      routeMeta.innerHTML = route.meta.map((item) => `<span class="tag">${item}</span>`).join("");
+      routeTitle.textContent = route.title;
+      routeDesc.textContent = route.desc;
+      routeSteps.innerHTML = route.steps.map((step, index) => `
+        <div class="step"><b>${index + 1}</b><span>${step}</span></div>
+      `).join("");
+    }
+
+    routeTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        routeTabs.forEach((item) => item.classList.remove("active"));
+        tab.classList.add("active");
+        renderRoute(tab.dataset.route);
+      });
+    });
+
+    document.querySelectorAll("[data-target]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const target = document.querySelector(`#${button.dataset.target}`);
+        document.querySelectorAll(".nav-item").forEach((item) => item.classList.toggle("active", item.dataset.target === button.dataset.target));
+        if (target) {
+          const top = target.id === "home" ? 0 : target.offsetTop - 10;
+          appScroll.scrollTo({ top, behavior: "smooth" });
+        }
+      });
+    });
+
+    document.querySelectorAll(".service-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".service-card").forEach((item) => item.classList.remove("active"));
+        card.classList.add("active");
+        serviceHint.textContent = card.dataset.service;
+      });
+    });
+
+    renderRoute("classic");
+  </script>
+</body>
+</html>
